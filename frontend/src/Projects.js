@@ -177,8 +177,12 @@ const Projects = () => {
         isFrameSorted = false;
         isDiffSorted = false;
 
-    // helper: convert "Jan 2025" → Date object
-        const parseDate = (str) => new Date(str + " 01"); // "Jan 2025 01"
+    // helper: convert "May '26" / "Sept '24" / "Dec, '24" → Date object
+        const parseDate = (str) => {
+            const match = str.match(/([A-Za-z]{3})[a-z]*,?\s*'(\d{2})/);
+            if (!match) return new Date(0);
+            return new Date(`${match[1]} 1, 20${match[2]}`);
+        };
 
             if (!isDateSorted) {
                 isDateSorted = true;

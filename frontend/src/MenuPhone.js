@@ -7,6 +7,7 @@ const MenuPhone = ({ scrollToAbout, scrollToProjects, scrollToContact }) => {
             <button onClick={scrollToAbout}>About</button>
             <button onClick={scrollToProjects}>Projects</button>
             <button onClick={scrollToContact}>Contact</button>
+            <a className='resume-link' href={`${process.env.PUBLIC_URL}/assets/documents/Puja_Shah_Resume.pdf`} target="_blank" rel="noopener noreferrer">Resume</a>
         </div>
     </div>
   )

@@ -1,16 +1,31 @@
 [
     {
-        "name":"Language-Grounded Robot Task Planning (USRA)",
+        "name":"Real-to-Sim Robot Planning (USRA)",
         "date":"May '26",
         "status":"Ongoing",
         "languages":["Python"],
-        "frameworks":["ROS2","URDF","Vicon Motion Capture","SAM3","AnyGrasp","RecGen"],
+        "frameworks":["ROS2","MuJoCo","Semantic SLAM","Qwen2.5","VLMs","AnyGrasp","Vicon Motion Capture","Stretch 3"],
         "learnt":"Embodied AI",
         "mode":"team",
         "difficulty": 3,
         "img":"usra-robot.png",
-        "description":"An NSERC USRA project grounding LLM-based task planning in a model of object kinematics, verified in simulation before any real-world execution on a Stretch 3 robot. I stood up and debugged an unfamiliar RGB-D + IMU perception pipeline from a pre-built repo, diagnosing a data bottleneck and reconfiguring network settings, latency, and keyframe rates to reach 4x throughput. I also resolved sensor-to-robot calibration issues by recalibrating URDFs, deriving camera-to-base transforms, and using Vicon motion capture as ground truth, then designed a threaded ROS2 interface layer connecting perception to the task-planning/execution loop. Currently building an observation-driven articulated-object pipeline — RecGen-based mesh reconstruction combined with SAM3 part segmentation for link inference — so the task planner has an explicit model of each object's joints and what actions are actually possible on it, with that model feeding into a physics simulator to check feasibility and safety (joint limits, reachable grasps, collisions) before anything runs on hardware. AnyGrasp is being integrated for grasp execution.",
+        "description":"An NSERC USRA project, where I'm the lead developer, building a real-to-sim-to-real system that tests every robot action in a digital twin before the Stretch 3 robot executes it. I first stood up and debugged an RGB-D + IMU perception pipeline, fixing a data bottleneck to reach low-latency streaming at 4x throughput, and recalibrated camera-to-base transforms against Vicon ground truth. I then built a real-to-sim pipeline, connected end to end through a threaded ROS2 interface, that turns the robot's semantic SLAM map into a physics-aware MuJoCo digital twin using generative mesh reconstruction, plus an auto-generated scene graph for LLM planning; small objects are reconstructed to ~8 mm median depth error across 33 real scans. On top of the twin, I developed a SayCan-style planner that combines Qwen2.5-7B action likelihoods with feasibility scores from simulated rollouts (A* paths, IK with AnyGrasp grasps), eliminating futile actions (13 to 0) and ending impossible tasks in 3-4 steps instead of 7-8. A simulate-before-execute hazard monitor pairs object-motion tracking with a VLM check, then restores the sim and replans on failure; it caught 9/10 staged hazards and cut false alarms from 9/10 to 0/10. On hardware, the digital twin correctly predicted the robot's real outcome, including a failed placement. Click 'Watch the demo' to see it run.",
+        "demo":"https://youtu.be/8V9zwbYGbQE",
         "git":""
+    },
+    {
+        "name": "Hindi Gender Research (EMNLP 2026)",
+        "date": "Sep '24",
+        "status":"Published",
+        "languages":["Python"],
+        "frameworks":["scikit-learn","Neural Networks","Random Forests","K-Means","NumPy","Pandas","Seaborn","Google Colab"],
+        "learnt":"Research & NLP",
+        "mode":"team",
+        "difficulty": 3,
+        "img":"hindi.png",
+        "description":"A machine learning study of grammatical gender in Hindi, published at the 6th Workshop on Multilingual Representation Learning (MRL), EMNLP 2026, where I am one of three equal-contribution student researchers. I processed and validated 6,000+ Hindi noun paradigms, cleaning annotations and adding semantic features as a native speaker, then ran exploratory data analysis and statistical tests to measure feature significance. I built neural (multilingual perceptron) and non-neural models (Random Forests, K-Means, HindiWordNet semantic features) for noun gender prediction, showing that inflection class predicts gender with ~97% accuracy. I co-authored the paper and presented it at the conference. Click 'Read the paper' for the full text.",
+        "paper":"https://aclanthology.org/2026.mrl-1.9/",
+        "git":"https://github.com/Puja304/hindi-ra"
     },
     {
         "name":"iCradle",
@@ -30,12 +45,12 @@
         "date":"Sept '24",
         "status":"Ongoing",
         "languages":["TypeScript","JavaScript"],
-        "frameworks":["Next.js","Tailwind CSS","GSAP","MongoDB","Stripe API"],
-        "learnt":"Payment Integration",
+        "frameworks":["Next.js","Tailwind CSS","GSAP","MongoDB","REST APIs"],
+        "learnt":"Client Work",
         "mode":"solo",
         "difficulty": 2,
         "img":"humane.png",
-        "description":"A mobile-first, fully responsive e-commerce storefront built freelance for a real thrift store client using Next.js, TypeScript, and Tailwind CSS, with component-level performance optimizations and GSAP-driven motion for smooth, GPU-accelerated interactions. The initial static site drove a 20% increase in foot traffic after launch. I'm now architecting a scalable MongoDB backend with data models, API routes, and a secure admin dashboard so non-technical staff can manage inventory and content, and integrating Stripe for production-grade payments with webhook-based order verification and error-resilient checkout flows.",
+        "description":"A mobile-first, fully responsive e-commerce storefront built freelance for a real thrift store client using Next.js, TypeScript, and Tailwind CSS, with component-level performance optimizations and GSAP-driven motion for smooth, GPU-accelerated interactions. The initial static site drove a 20% increase in foot traffic after launch. I then built and deployed a MongoDB backend with data models, API routes, and a secure admin dashboard that lets non-technical staff manage inventory, pricing, and dynamic content such as donation updates.",
         "git":"https://github.com/Puja304/Humane"
     },
     {
@@ -65,25 +80,12 @@
         "git":"https://github.com/Puja304/video-dubber"
     },
     {
-        "name": "Research : Gender in Hindi",
-        "date": "May '25",
-        "status":"Ongoing",
-        "languages":["Python"],
-        "frameworks":["Google Colab"],
-        "learnt":"NLP",
-        "mode":"team",
-        "difficulty": 3,
-        "img":"hindi.png",
-        "description":"This project is part of a confidential research assistantship focused on developing machine learning models for semantic analysis of Hindi. I contribute to data preparation and cleaning, using my native fluency in Hindi to ensure linguistic accuracy and consistency. I am conducting data exploration to identify promising features and modeling directions, while researching and experimenting with relevant NLP techniques. Based on these findings, I provide recommendations for the modeling approach. I am also actively contributing to the development and refinement of the research paper.",
-        "git":"https://github.com/Puja304/hindi-ra"
-    },
-    {
         "name": "Whisper & Vault",
         "date": "Jun '25",
         "status":"Completed",
-        "languages":["Python, JavaScript, HTML, CSS"],
+        "languages":["Python","JavaScript","HTML","CSS"],
         "frameworks":["React.js","Amazon API Gateway", "AWS Lambda", "AWS Secrets Manager", "Amazon DynamoDB", "SendGrid"],
-        "learnt":"AWS Integreation",
+        "learnt":"AWS Integration",
         "mode":"solo",
         "difficulty": 2,
         "img":"whisperandvault.png",

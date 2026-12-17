@@ -3,7 +3,6 @@ import { IoPerson } from "react-icons/io5";
 import { RiTeamFill } from "react-icons/ri";
 
 const ProjectModal = (props) => {
-    console.log(props.img)
   return (
     <div className='modal'>
         <div className='project-window'>
@@ -14,7 +13,7 @@ const ProjectModal = (props) => {
                     <span className="project-name">{props.name}</span>
                     </a>
                     <span className="status">
-                    <span className={`dot ${props.status === "Completed" ? "green" : "red"}`}></span>
+                    <span className={`dot ${(props.status === "Completed" || props.status === "Published") ? "green" : "red"}`}></span>
                     {props.status}
                     </span>
                     <span className="date">{props.date}</span>
@@ -33,6 +32,16 @@ const ProjectModal = (props) => {
                 {props.git && (
                     <div className='github-note'>
                         click ↑ name to go to github!
+                    </div>
+                )}
+                {(props.demo || props.paper) && (
+                    <div className='project-links'>
+                        {props.demo && (
+                            <a href={props.demo} target="_blank" rel="noopener noreferrer">▶ Watch the demo</a>
+                        )}
+                        {props.paper && (
+                            <a href={props.paper} target="_blank" rel="noopener noreferrer">📄 Read the paper</a>
+                        )}
                     </div>
                 )}
                 <div className='description'>

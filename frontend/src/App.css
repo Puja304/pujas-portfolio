@@ -109,10 +109,56 @@ body{
     }
 }
 
-@media (min-width: 1200px){
+/* the phone menu is only for small screens; the desktop header covers everything wider */
+@media (min-width: 601px){
   .header-phone{
     display: none;
   }
+}
+
+.menu .resume-link,
+.menu-phone .resume-link{
+    padding: 0 2rem;
+    font-family: "Space Mono";
+    font-weight: bold;
+    font-size: 13.33px;
+    color: #000;
+    text-decoration: none;
+}
+
+.menu .resume-link:hover{
+    text-decoration: underline;
+    text-decoration-color: #FF974D;
+    text-decoration-thickness: 0.2rem;
+}
+
+/* four items need tighter spacing to fit a phone screen */
+.menu-phone button,
+.menu-phone .resume-link{
+    padding: 0.5rem 0.75rem !important;
+}
+
+/* demo / paper links in the project window */
+.project-links{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-family: "Space Mono";
+    font-weight: bold;
+}
+
+.project-links a{
+    color: #000;
+    background-color: #FF974D;
+    border: 0.15rem solid black;
+    box-shadow: 4px 4px 0 #000;
+    padding: 0.4rem 1rem;
+    text-decoration: none;
+}
+
+.project-links a:hover{
+    transform: translateY(-2px);
 }
 
 /* green title div */

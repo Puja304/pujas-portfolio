@@ -1,20 +1,20 @@
 {
   "files": {
-    "main.css": "/pujas-portfolio/static/css/main.08e6e6ac.css",
-    "main.js": "/pujas-portfolio/static/js/main.65ec4a68.js",
+    "main.css": "/pujas-portfolio/static/css/main.12647958.css",
+    "main.js": "/pujas-portfolio/static/js/main.8a3ff0c1.js",
     "static/js/453.cea6e6af.chunk.js": "/pujas-portfolio/static/js/453.cea6e6af.chunk.js",
-    "static/media/myPic.jpg": "/pujas-portfolio/static/media/myPic.a0d004aec19cb84394fe.jpg",
     "static/media/cat-sprite.png": "/pujas-portfolio/static/media/cat-sprite.e832633de1646c7791ce.png",
+    "static/media/myPic.jpg": "/pujas-portfolio/static/media/myPic.283013e732ffafe09fa1.jpg",
     "static/media/hand.png": "/pujas-portfolio/static/media/hand.27222a600ee4e862ea70.png",
     "static/media/sakura.png": "/pujas-portfolio/static/media/sakura.785e59603a56aac9b6dd.png",
     "static/media/computer.png": "/pujas-portfolio/static/media/computer.dd23582fc8c6108d70c9.png",
     "index.html": "/pujas-portfolio/index.html",
-    "main.08e6e6ac.css.map": "/pujas-portfolio/static/css/main.08e6e6ac.css.map",
-    "main.65ec4a68.js.map": "/pujas-portfolio/static/js/main.65ec4a68.js.map",
+    "main.12647958.css.map": "/pujas-portfolio/static/css/main.12647958.css.map",
+    "main.8a3ff0c1.js.map": "/pujas-portfolio/static/js/main.8a3ff0c1.js.map",
     "453.cea6e6af.chunk.js.map": "/pujas-portfolio/static/js/453.cea6e6af.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.08e6e6ac.css",
-    "static/js/main.65ec4a68.js"
+    "static/css/main.12647958.css",
+    "static/js/main.8a3ff0c1.js"
   ]
 }

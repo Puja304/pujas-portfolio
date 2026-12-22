@@ -1,6 +1,6 @@
 import React from 'react'
 
-const Header = ({ scrollToAbout, scrollToProjects, scrollToContact }) => {
+const Header = ({ scrollToAbout, scrollToExperience, scrollToProjects, scrollToContact }) => {
   return (
     <div className='header'>
         <div className='my-intro'>
@@ -8,6 +8,7 @@ const Header = ({ scrollToAbout, scrollToProjects, scrollToContact }) => {
         </div>
         <div className='menu'>
             <button onClick={scrollToAbout}>About</button>
+            <button onClick={scrollToExperience}>Experience</button>
             <button onClick={scrollToProjects}>Projects</button>
             <button onClick={scrollToContact}>Contact</button>
         </div>

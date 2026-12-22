@@ -1,17 +1,48 @@
-import {React, useState, useEffect} from 'react'
+import {useState, useEffect, useRef} from 'react'
 import Tile from './Tile';
 import ProjectModal from './ProjectModal'
 
+const MONTHS = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+
+// "Apr '25" / "Sept '24" -> sortable number (year * 12 + month)
+const parseDate = (str) => {
+    const match = /^([A-Za-z]+)\s*'(\d{2})$/.exec(str.trim());
+    if (!match) return 0;
+    const month = MONTHS.indexOf(match[1].slice(0, 3).toLowerCase());
+    return (2000 + Number(match[2])) * 12 + Math.max(month, 0);
+};
+
+const firstLower = (list) => list[0]?.toLowerCase() || "";
+
+// clickable dots showing where you are: one per page (desktop) or per project (phones)
+const PageDots = ({ count, active, onSelect, label }) => (
+    <div className='page-dots'>
+        {Array.from({ length: count }, (_, i) => (
+            <button
+                key={i}
+                className={`page-dot ${i === active ? 'active' : ''}`}
+                onClick={() => onSelect(i)}
+                aria-label={`Go to ${label} ${i + 1} of ${count}`}
+                aria-current={i === active}
+            />
+        ))}
+    </div>
+);
+
+// how each sort compares two projects in ascending order
+const COMPARATORS = {
+    date: (a, b) => parseDate(b.date) - parseDate(a.date), // most recent first
+    lang: (a, b) => firstLower(a.languages).localeCompare(firstLower(b.languages)),
+    frame: (a, b) => firstLower(a.frameworks).localeCompare(firstLower(b.frameworks)),
+};
 
 
 const Projects = () => {
 
-    //keeps treack of original sort order of projects
+    //keeps track of original sort order of projects
     const [originalProjects, setOriginalProjects] = useState([]);
     //currently sorted projects
     const [allProjects, setAllProjects] = useState([]);
-    //a slice of the currently sorted projects that is displayed
-    const [currentProjects, setCurrentProjects] = useState([]);
     //offset in all projects
     const [projectNum, setProjectNum] = useState(0);
     //project selected for modal display
@@ -20,12 +51,9 @@ const Projects = () => {
     // projects to show
     const [projectsPerPage, setProjectsPerPage] = useState(6);
 
-
-    //bools to tell weather or not a sort has been applied
-    let isDateSorted, isLangSorted, isFrameSorted, isDiffSorted = false;
-
-    const [activeSort, setActiveSort] = useState(""); // currently sorting on
-
+    // currently sorting on, and whether that sort is reversed
+    const [activeSort, setActiveSort] = useState("");
+    const [reversed, setReversed] = useState(false);
 
 
     useEffect(() => {
@@ -44,25 +72,53 @@ const Projects = () => {
     }, []);
 
     useEffect(() => {
-    // compute new slice based on current offset
-    setCurrentProjects(
-        allProjects.slice(projectNum, projectNum + projectsPerPage)
-    );
-    }, [projectsPerPage, allProjects, projectNum]); 
-
-    useEffect(() => {
     fetch(`${process.env.PUBLIC_URL}/assets/documents/projects.json`)
         .then(res => res.json())
         .then(data => {
         setAllProjects(data);
         setOriginalProjects(data);
-        setCurrentProjects(data.slice(0, projectsPerPage));
         setProjectNum(0);
         });
-    }, []); 
+    }, []);
+
+    // keep the offset on a page boundary when the page size changes (window resize)
+    useEffect(() => {
+        setProjectNum(n => Math.floor(n / projectsPerPage) * projectsPerPage);
+    }, [projectsPerPage]);
+
+    // the slice of the currently sorted projects that is displayed
+    const currentProjects = allProjects.slice(projectNum, projectNum + projectsPerPage);
+
+    const pageCount = Math.ceil(allProjects.length / projectsPerPage);
+    const currentPage = Math.floor(projectNum / projectsPerPage);
+
+    // phones get a swipeable row (next tile peeks in) instead of pages
+    const isPhone = projectsPerPage === 1;
+    const scrollerRef = useRef(null);
+    const [activeIndex, setActiveIndex] = useState(0);
+
+    const handleScroll = () => {
+        const el = scrollerRef.current;
+        const first = el?.firstElementChild;
+        const second = first?.nextElementSibling;
+        if (!first) return;
+        const step = second ? second.offsetLeft - first.offsetLeft : first.offsetWidth;
+        setActiveIndex(Math.round(el.scrollLeft / step));
+    };
+
+    const scrollToIndex = (i) => {
+        const el = scrollerRef.current;
+        const child = el?.children[i];
+        if (child) el.scrollTo({ left: child.offsetLeft - el.firstElementChild.offsetLeft, behavior: 'smooth' });
+    };
+
+    // a new sort starts the swipe row from the beginning
+    useEffect(() => {
+        scrollerRef.current?.scrollTo({ left: 0 });
+        setActiveIndex(0);
+    }, [allProjects]);
 
 
-    
     const handleNextPage = () => {
         if ((projectNum + projectsPerPage) < allProjects.length){
              setProjectNum(projectNum + projectsPerPage);
@@ -73,128 +129,29 @@ const Projects = () => {
         if (projectNum >= projectsPerPage)
         {
             setProjectNum(projectNum - projectsPerPage);
-
         }
     }
 
-    // reset everuthing to default
+    // reset everything to default
     const resetSort = () => {
         setActiveSort("");
-        isDateSorted = false;
-        isLangSorted = false;
-        isFrameSorted = false;
-        isDiffSorted = false;
+        setReversed(false);
         setAllProjects(originalProjects);
-        setCurrentProjects(originalProjects.slice(0, projectsPerPage));
         setProjectNum(0);
     };
-    
-    const sortByDifficulty = () => {
-         setActiveSort("diff");
-        isDateSorted = false;
-        isLangSorted = false;
-        isFrameSorted = false;
 
-        // if clicking for an odd number of time, sort in ascending
-        if (!isDiffSorted)
-        {
-            isDiffSorted = true;
-            const sorted = [...allProjects].sort((a, b) => a.difficulty - b.difficulty);
-            setAllProjects(sorted);
-            setCurrentProjects(sorted.slice(0, projectsPerPage));
-            setProjectNum(0);
-        }
-        // even click means descending
-        else{
-            isDiffSorted = false;
-            const sorted = [...allProjects].sort((a, b) => b.difficulty - a.difficulty);
-            setAllProjects(sorted);
-            setCurrentProjects(sorted.slice(0, projectsPerPage));
-            setProjectNum(0);
-        }
-        
-    }
-
-    const sortByLanguage = () => {
-         setActiveSort("lang");
-        isDateSorted = false;
-        isDiffSorted = false;
-        isFrameSorted = false;
-        if (!isLangSorted) {
-            isLangSorted = true;
-            const sorted = [...allProjects].sort((a, b) => {
-            const langA = a.languages[0]?.toLowerCase() || "";
-            const langB = b.languages[0]?.toLowerCase() || "";
-            return langA.localeCompare(langB);
-            });
-            setAllProjects(sorted);
-            setCurrentProjects(sorted.slice(0, projectsPerPage));
-            setProjectNum(0);
-        } else {
-            isLangSorted = false;
-            const sorted = [...allProjects].sort((a, b) => {
-            const langA = a.languages[0]?.toLowerCase() || "";
-            const langB = b.languages[0]?.toLowerCase() || "";
-            return langB.localeCompare(langA);
-            });
-            setAllProjects(sorted);
-            setCurrentProjects(sorted.slice(0, projectsPerPage));
-            setProjectNum(0);
-        }
+    // first click sorts, clicking the same sort again reverses it
+    const sortBy = (key) => {
+        const reverse = activeSort === key ? !reversed : false;
+        const compare = COMPARATORS[key];
+        const sorted = [...allProjects].sort((a, b) => reverse ? compare(b, a) : compare(a, b));
+        setActiveSort(key);
+        setReversed(reverse);
+        setAllProjects(sorted);
+        setProjectNum(0);
     };
 
-    const sortByFramework = () => {
-         setActiveSort("frame");
-        isDateSorted = false;
-        isLangSorted = false;
-        isDiffSorted = false;
-        if (!isFrameSorted) {
-            isFrameSorted = true;
-            const sorted = [...allProjects].sort((a, b) => {
-            const fwA = a.frameworks[0]?.toLowerCase() || "";
-            const fwB = b.frameworks[0]?.toLowerCase() || "";
-            return fwA.localeCompare(fwB);
-            });
-            setAllProjects(sorted);
-            setCurrentProjects(sorted.slice(0, projectsPerPage));
-            setProjectNum(0);
-        } else {
-            isFrameSorted = false;
-            const sorted = [...allProjects].sort((a, b) => {
-            const fwA = a.frameworks[0]?.toLowerCase() || "";
-            const fwB = b.frameworks[0]?.toLowerCase() || "";
-            return fwB.localeCompare(fwA);
-            });
-            setAllProjects(sorted);
-            setCurrentProjects(sorted.slice(0, projectsPerPage));
-            setProjectNum(0);
-        }
-    };
-
-    const sortByDate = () => {
-         setActiveSort("date");
-        isLangSorted = false;
-        isFrameSorted = false;
-        isDiffSorted = false;
-
-    // helper: convert "Jan 2025" → Date object
-        const parseDate = (str) => new Date(str + " 01"); // "Jan 2025 01"
-
-            if (!isDateSorted) {
-                isDateSorted = true;
-                const sorted = [...allProjects].sort((a, b) => parseDate(b.date) - parseDate(a.date)); // most recent first
-                setAllProjects(sorted);
-                setCurrentProjects(sorted.slice(0, projectsPerPage));
-                setProjectNum(0);
-            } else {
-                isDateSorted = false;
-                const sorted = [...allProjects].sort((a, b) => parseDate(a.date) - parseDate(b.date)); // oldest first
-                setAllProjects(sorted);
-                setCurrentProjects(sorted.slice(0, projectsPerPage));
-                setProjectNum(0);
-            }
-    };
-
+    const sortButtonStyle = (key) => ({ fontWeight: activeSort === key ? "bold" : "normal" });
 
 
   return (
@@ -205,21 +162,37 @@ const Projects = () => {
         <div className='grid-section'>
             <div className='sorting'>
                 <span><b>Sort by: </b></span>
-                <button onClick={sortByDate} style={{ fontWeight: activeSort === "date" ? "bold" : "normal" }}>Date</button>
-                <button onClick={sortByLanguage} style={{ fontWeight: activeSort === "lang" ? "bold" : "normal" }}>Language</button>
-                <button onClick={sortByFramework} style={{ fontWeight: activeSort === "frame" ? "bold" : "normal" }}>Technologies</button>
-                <button onClick={sortByDifficulty} style={{ fontWeight: activeSort === "diff" ? "bold" : "normal" }}>Difficulty</button>
+                <button onClick={() => sortBy("date")} style={sortButtonStyle("date")}>Date</button>
+                <button onClick={() => sortBy("lang")} style={sortButtonStyle("lang")}>Language</button>
+                <button onClick={() => sortBy("frame")} style={sortButtonStyle("frame")}>Technologies</button>
                 <button onClick={resetSort}> Clear</button>
             </div>
-            <div className='projects-grid'>
-                {currentProjects.map((project, index) => (
-                    <Tile info={project} key={index} onClick={() => setSelectedProject(project)}/>
-                 ))}
-            </div>
-            <div className='prev-next'>
-                 <button className='prev' style={{visibility : projectNum >= projectsPerPage ? "visible" : "hidden"}} onClick={handlePrevPage}><p>&lt;</p></button>    {/* <  previous*/ }
-                 <button className='next' style={{visibility :  (projectNum+projectsPerPage)< allProjects.length ? "visible" : "hidden"}} onClick={handleNextPage}><p>&gt;</p></button>    {/* >  next*/ }
-            </div>
+            {isPhone ? (
+                <>
+                    <div className='projects-scroller' ref={scrollerRef} onScroll={handleScroll}>
+                        {allProjects.map((project) => (
+                            <Tile info={project} key={project.name} onClick={() => setSelectedProject(project)}/>
+                        ))}
+                    </div>
+                    <div className='prev-next'>
+                        <PageDots count={allProjects.length} active={activeIndex} onSelect={scrollToIndex} label="project"/>
+                    </div>
+                    <p className='swipe-hint'>swipe for more →</p>
+                </>
+            ) : (
+                <>
+                    <div className='projects-grid'>
+                        {currentProjects.map((project) => (
+                            <Tile info={project} key={project.name} onClick={() => setSelectedProject(project)}/>
+                        ))}
+                    </div>
+                    <div className='prev-next'>
+                        <button className='prev' style={{visibility : projectNum >= projectsPerPage ? "visible" : "hidden"}} onClick={handlePrevPage}><p>‹ prev</p></button>
+                        <PageDots count={pageCount} active={currentPage} onSelect={(i) => setProjectNum(i * projectsPerPage)} label="page"/>
+                        <button className='next' style={{visibility : (projectNum + projectsPerPage) < allProjects.length ? "visible" : "hidden"}} onClick={handleNextPage}><p>more projects ›</p></button>
+                    </div>
+                </>
+            )}
         </div>
         {selectedProject && (
          <ProjectModal

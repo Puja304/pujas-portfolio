@@ -1,0 +1,66 @@
+[
+    {
+        "org": "Motorola Solutions",
+        "role": "Software Developer Co-op (Localization)",
+        "dates": "Sep 2025 – Apr 2026",
+        "location": "Vancouver, BC",
+        "points": [
+            "Helped build the pipeline around a RAG-based LLM translation-quality evaluator; the pilot is projected to cut translation costs and turnaround time by over 50%.",
+            "Built a modular Playwright testing framework that cut manual testing by 80%, plus full-stack Django features for an internal portal."
+        ]
+    },
+    {
+        "org": "Simon Fraser University",
+        "role": "Undergraduate Researcher (USRA), Lead Developer",
+        "dates": "May 2026 – Present",
+        "location": "Burnaby, BC",
+        "points": [
+            "Lead developer on a real-to-sim-to-real system that tests every action of a Stretch 3 robot in a MuJoCo digital twin before it runs on hardware.",
+            "Built the perception and ROS2 pipeline, a SayCan-style LLM planner and a hazard monitor: futile actions cut from 13 to 0, and 9 of 10 staged hazards caught."
+        ],
+        "project": "Real-to-Sim-to-Real Robot Planning (USRA)"
+    },
+    {
+        "org": "SFU Linguistics",
+        "role": "Research Assistant",
+        "dates": "Sep 2024 – Nov 2026",
+        "location": "Burnaby, BC",
+        "points": [
+            "Built ML models for Hindi noun gender prediction, showing that inflection class predicts gender with ~97% accuracy.",
+            "Co-authored the paper and presented it at EMNLP 2026 (MRL Workshop)."
+        ],
+        "project": "Research: Grammatical Gender in Hindi (EMNLP 2026)"
+    },
+    {
+        "org": "SFU Blueprint · RAPS",
+        "role": "Junior Full-Stack Developer (Volunteer)",
+        "dates": "Sep 2025 – Aug 2026",
+        "location": "Burnaby, BC",
+        "points": [
+            "Built JWT authentication and role-based access control for the admin and volunteer APIs of an animal shelter's scheduling app.",
+            "Implemented shift filtering, assignment and geolocation-based check-in on a MERN stack."
+        ],
+        "project": "Volunteer Scheduling App for RAPS (SFU Blueprint)"
+    },
+    {
+        "org": "Humane the Thrift Store",
+        "role": "Freelance Full-Stack Developer",
+        "dates": "Sep 2024 – Present",
+        "location": "Vancouver, BC",
+        "points": [
+            "Built a mobile-first Next.js storefront that contributed to a 20% increase in foot traffic.",
+            "Built and deployed a MongoDB backend and admin dashboard so non-technical staff can manage inventory and content."
+        ],
+        "project": "Storefront for Humane the Thrift Store"
+    },
+    {
+        "org": "SFU Linguistics",
+        "role": "Research Assistant (Part-time)",
+        "dates": "May 2026 – Present",
+        "location": "Burnaby, BC",
+        "points": [
+            "Sole on-site technical support for a weekly child-robot storytelling study with a Pepper humanoid robot.",
+            "Fix live latency in voice transcription and LLM prompt generation during sessions; added conditional branching to the jsPsych experiment for a follow-up study."
+        ]
+    }
+]

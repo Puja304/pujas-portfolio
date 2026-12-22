@@ -29,9 +29,9 @@ const About = () => {
                     </div>
                 </div>
                 <div className='text'>
-                    <p>I’m Puja Shah, a programmer who finds creativity in logic and beauty in well-structured code. With a joint background in computing science and linguistics, I’m drawn to patterns, systems, and the quiet elegance of a problem solved right. I enjoy working across the stack, but I'm especially passionate about algorithm design, systems programming, and machine learning.</p>
-                    <p>Whether I’m building predictive models, writing efficient low-level code in C++, or exploring natural language processing, I bring a mix of analytical thinking and creative problem-solving to every project.</p>
-                    <p>Curious by nature, precise by habit, and driven by the kind of work that challenges both head and heart. I build with intention — grounded in technology, inspired by nature, and always connected to people.</p>
+                    <p>Hi, I’m Puja! I’m a Computing Science student at SFU with a love for building things, solving interesting problems, and occasionally going down rabbit holes just to understand how something works.</p>
+                    <p>My favourite part of any project is the moment things click: an idea leaves the screen and works in the real world, like a robot that finally picks up the right object, a model that makes sense of messy data, or a site that turns out to be exactly what a small business needed. I’m happiest on problems that are just a little bit hard, learning from the people around me, and building technology that people actually use.</p>
+                    <p>When I’m not at a keyboard, I’m probably reading, baking, hiking, or halfway through a new Lego set or art project (usually more than one at once).</p>
                 </div>
             </div>
         </div>

@@ -14,7 +14,7 @@ const ProjectModal = (props) => {
                     <span className="project-name">{props.name}</span>
                     </a>
                     <span className="status">
-                    <span className={`dot ${props.status === "Completed" ? "green" : "red"}`}></span>
+                    <span className={`dot ${props.status === "Completed" ? "green" : "amber"}`}></span>
                     {props.status}
                     </span>
                     <span className="date">{props.date}</span>
@@ -35,6 +35,11 @@ const ProjectModal = (props) => {
                         click ↑ name to go to github!
                     </div>
                 )}
+                {props.link && (
+                    <a className='github-note extra-link' href={props.link.url} target="_blank" rel="noopener noreferrer">
+                        {props.link.label} ↗
+                    </a>
+                )}
                 <div className='description'>
                     <h4>Description</h4>
                     <p>{props.description}</p>
@@ -49,17 +54,11 @@ const ProjectModal = (props) => {
                         {props.mode === "solo" ? <IoPerson/> : <RiTeamFill />}
                         
                     </div>
-                    <div className='difficulty'>
-                        <b>Difficulty: </b>
-                        <span style={{color:"#A3C48B"}}>★</span>
-                        <span style={{color: props.difficulty >=2 ? "#A3C48B" : "grey"}}>★</span>
-                        <span style={{color: props.difficulty >=3 ? "#A3C48B" : "grey"}}>★</span>
-                    </div>
                 </div>
 
                 <div className='last-half'>
                     <div className='project-img'>
-                        <img src={`${process.env.PUBLIC_URL}/assets/images/${props.img}`} alt={`${props.name} image`}/>
+                        <img src={`${process.env.PUBLIC_URL}/assets/images/${props.img}`} alt={props.name}/>
                     </div>
                     <div className='vertical-checks'></div>
                     <div className='lang-fram'>

@@ -144,6 +144,45 @@ body{
 }
 
 
+/* hero tagline + resume button under the title */
+.hero{
+    background-color: #A3C48B;
+}
+
+.hero-sub{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 1rem 2.5rem;
+    font-family: "Space Mono";
+    text-align: center;
+}
+
+.hero-tagline{
+    margin: 0;
+    font-weight: bold;
+    font-size: clamp(0.95rem, 1.8vw, 1.4rem);
+}
+
+.hero-seeking{
+    margin: 0.4rem 0 1.5rem;
+    font-size: clamp(0.85rem, 1.4vw, 1.1rem);
+}
+
+.resume-btn{
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    background-color: #FFF6E9;
+    border: 2px solid #2e2c2c;
+    box-shadow: 4px 4px 0 #2e2c2c;
+    padding: 0.5rem 1.5rem;
+}
+
+.resume-btn:hover{
+    background-color: #FF974D;
+}
+
 /* checkerboard */
 .checkboard {
   --size: clamp(20px, 5vw, 40px); /* size of each square */
@@ -237,7 +276,7 @@ body{
     display: grid;
     grid-template-columns: 1fr auto; /* text gets flexible width */
     gap: clamp(2rem, 9vw, 20rem);
-    align-items: start;
+    align-items: center; /* text sits level with the photo */
 }
 
 /* Text styling */
@@ -246,6 +285,9 @@ body{
     font-size: clamp(1rem, 0.8vw, 1.2rem);
     line-height: 1.6;
     width: 100%;
+    /* centre against the photo only, not the emoji row below it:
+       emoji tile (3rem + 8px border) + the picture-side gap */
+    margin-bottom: calc(3rem + 8px + clamp(1rem, 2vw, 2rem));
 }
 
 /* Picture + emojis container */
@@ -288,6 +330,10 @@ body{
         display: flex;
         flex-direction: column; /* stack text above image */
         gap: clamp(1.5rem, 3vw, 3rem);
+    }
+
+    .text {
+        margin-bottom: 0;
     }
 
     .picture-side {
@@ -417,14 +463,30 @@ body{
   flex-direction: column;
   border-bottom: 0.2rem solid black;
   text-align: left;
-  height: 7rem; /* fixed height for uniformity */
+  height: 8rem; /* fixed height for uniformity */
   justify-content: center; /* vertical alignment */
 }
 
 
 .project-info p{
-    margin: 0.5rem 0;
-    padding-left: 0.5rem;
+    margin: 0.3rem 0;
+    padding: 0 0.5rem;
+}
+
+/* name and summary are each capped at 2 lines so every tile stays the same height */
+.tile-name,
+.tile-summary{
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+}
+
+.tile-summary{
+    font-size: 0.8rem;
+    line-height: 1.3;
+    color: #444;
 }
 
 .tag-marquee{
@@ -434,29 +496,193 @@ body{
 }
 
 .prev-next{
-    margin-top: 2rem;
-    justify-self: center;
+    margin-top: 2.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
 }
 
-.prev-next button{
+.prev-next button.prev,
+.prev-next button.next{
     background-color: #FFE8CC;
     border: none;
+    padding: 0;
+    cursor: pointer;
 }
 
 .prev-next p{
+    margin: 0;
     font-family: 'Space Mono';
+    font-weight: bold;
     background-color: #F7A5A8;
-    padding: 0 0.5rem;
-    font-size: 2rem;
-    border: 2px solid black
+    padding: 0.3rem 0.9rem;
+    font-size: clamp(0.85rem, 1.2vw, 1.05rem);
+    border: 2px solid black;
+    box-shadow: 3px 3px 0 #000;
 }
 
-.prev-next button:hover{
+.prev-next button.prev:hover,
+.prev-next button.next:hover{
     transform: translateY(-2px);
 }
 
+/* where-am-I dots between the arrows */
+.page-dots{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.page-dot{
+    width: 0.8rem;
+    height: 0.8rem;
+    padding: 0;
+    border: 2px solid black;
+    background-color: #FFF6E9;
+    cursor: pointer;
+}
+
+.page-dot.active{
+    background-color: #FF974D;
+}
+
+/* phones: one swipeable row, with the next tile peeking in from the right */
+.projects-scroller{
+    position: relative;
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 2rem;
+    padding: 0.5rem 1.5rem 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 1.5rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.projects-scroller::-webkit-scrollbar{
+    display: none;
+}
+
+.projects-scroller .project-tile{
+    flex: 0 0 78%;
+    width: 78%;
+    scroll-snap-align: start;
+}
+
+@media (max-width: 600px){
+    /* one dot per project on phones, so make them smaller */
+    .page-dot{
+        width: 0.6rem;
+        height: 0.6rem;
+    }
+}
+
+.swipe-hint{
+    margin: 0.75rem 0 0;
+    text-align: center;
+    font-family: 'Space Mono';
+    font-size: 0.85rem;
+}
 
 
+
+
+/* Experience section */
+
+.experience-section{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #B495C6;
+    padding-bottom: 5rem;
+}
+
+.experience-grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+    width: clamp(300px, 85%, 1200px);
+    margin-top: 4rem;
+}
+
+.exp-window{
+    background-color: #FFF6E9;
+    border: 2px solid #000;
+    box-shadow: 4px 4px #555;
+    display: flex;
+    flex-direction: column;
+}
+
+/* green bar so the windows don't blend into the purple background */
+.exp-window .title-bar{
+    background-color: #A3C48B;
+    border-bottom: 2px solid #000;
+}
+
+.exp-org{
+    font-size: clamp(0.95rem, 1.6vw, 1.25rem);
+    font-weight: bold;
+}
+
+.exp-window .buttons button{
+    height: 1.6rem;
+    width: 1.6rem;
+    font-size: 0.9rem;
+    cursor: default;
+}
+
+.exp-body{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.25rem 1.5rem 1.5rem;
+    font-family: 'IBM Plex Sans';
+}
+
+.exp-role{
+    margin: 0;
+    font-weight: 700;
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+}
+
+.exp-meta{
+    margin: 0.25rem 0 0.75rem;
+    font-family: 'Space Mono';
+    font-size: 0.85rem;
+    color: #444;
+}
+
+.exp-body ul{
+    margin: 0 0 1rem;
+    padding-left: 1.2rem;
+    line-height: 1.5;
+}
+
+.exp-link{
+    align-self: flex-start;
+    margin-top: auto;
+    background: transparent;
+    border: 0.2rem dotted black;
+    color: #FF974D;
+    font-family: 'Space Mono';
+    font-weight: bold;
+    font-size: 0.95rem;
+    padding: 0.2rem 1rem;
+    cursor: pointer;
+}
+
+.exp-link:hover{
+    text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+    .experience-grid{
+        grid-template-columns: 1fr;
+    }
+}
 
 /* Contact Me section */
 
@@ -468,7 +694,8 @@ body{
     padding-bottom: 5rem;
 }
 
-.contact-title{
+.contact-title,
+.experience-title{
     align-self: flex-start;
     text-align: center;
     background-color: #FF974D;
@@ -663,8 +890,8 @@ body{
   background-color: #2ecc71;
 }
 
-.red {
-  background-color: #e74c3c; 
+.amber {
+  background-color: #f5b041;
 }
 
 .modal-buttons{
@@ -696,6 +923,15 @@ body{
     color: #FF974D;
 }
 
+.extra-link{
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.extra-link:hover{
+    text-decoration: underline;
+}
+
 .description{
     width:80%;
     font-family: 'IBM Plex Sans';
@@ -716,32 +952,16 @@ body{
     border-right: 0.2rem solid black;
     padding-top: 1rem;
     padding-bottom: 1rem;
-    width:33%;
+    width:50%;
     text-align: center;
 }
 
 .mode{
-    border-right: 0.2rem solid black;
-    width:22%;
+    width:50%;
     padding-top: 1.35rem;
     padding-bottom: 1.3rem;
     text-align: center;
     align-self: center;
-}
-
-.difficulty{
-    width:45%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.difficulty b{
-    margin-right: 2rem;
-}
-
-.difficulty span{
-    font-size: 3rem;
 }
 
 .last-half{
@@ -854,9 +1074,7 @@ body{
     margin-bottom: 1.5rem;
   }
 
-  .learnt,
-  .mode,
-  .difficulty {
+  .learnt {
     width: 100%;
     border-right: none;
     border-bottom: 0.2rem solid black;
@@ -864,8 +1082,9 @@ body{
     text-align: center;
   }
 
-  .difficulty span {
-    font-size: 2rem;
+  .mode {
+    width: 100%;
+    padding: 0.75rem 0;
   }
 
   .last-half {

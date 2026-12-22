@@ -8,27 +8,13 @@ const Contact = () => {
         Contact Me
       </div>
       <div className='contact-grid'>
-        <ContactTile 
-        img="phone-call.png" 
-        text1="+1 (778) - 513 - 9193"
-        text2="+91 99096 49152"
-        link1=""
-        link2=""
-        />
-        <ContactTile 
+        <ContactTile
         img="email.png" 
         text1="pks37@sfu.ca"
         text2="puja.shah321@gmail.com"
         link1=""
         link2=""
         
-        />
-        <ContactTile 
-        img="instagram.png" 
-        text1="puja.shah321"
-        text2=""
-        link1="https://www.instagram.com/puja.shah321/"
-        link2=""
         />
         <ContactTile 
         img="linkedin.png" 
@@ -42,13 +28,6 @@ const Contact = () => {
         text1="github.puja304"
         text2=""
         link1="https://github.com/Puja304"
-        link2=""
-        />
-        <ContactTile 
-        img="discord.png" 
-        text1="@hopefuldisaster23"
-        text2=""
-        link1="https://discordapp.com/users/@hopefuldisaster23"
         link2=""
         />
       </div>
